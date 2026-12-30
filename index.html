@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#171c15">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%231b2018%22/><text x=%229%22 y=%2230%22 font-size=%2228%22 fill=%22%23d8fa5c%22>B</text></svg>">
+  <title>Boulder &amp; Burn — Ride the wild side</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Boulder and Burn home"><span class="brand-mark">B<span>+</span></span><span class="brand-name">BOULDER <i>&amp;</i> BURN<small>WILD TRAILS CLUB</small></span></a>
+      <div class="wallet"><span class="coin-glyph">●</span><span id="wallet">240</span><span class="wallet-plus">+</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <section class="intro-row">
+      <div><div class="eyebrow"><span class="live-dot"></span> SEASON 01 <span class="eyebrow-divider">/</span> DUST DEVIL DESERT</div><h1>MAKE SOME<br><em>GROUND.</em></h1><p>Launch big. Ride wild. Build your legend.</p></div>
+      <div class="level-badge"><div class="level-ring"><span>01</span></div><span>TRAIL<br>ROOKIE</span></div>
+    </section>
+
+    <section class="game-card" aria-label="Ride game">
+      <div class="scene-head"><div class="trail-label"><span class="flag-icon">⚑</span><span><b id="mode-title">DUST DEVIL RUN</b><small id="mode-subtitle">YOUR NEXT BIG RIDE</small></span></div><div class="best-score">BEST <b id="best-distance">0</b><small> M</small></div></div>
+      <div class="scene-wrap">
+        <canvas id="game-canvas" aria-label="Biker riding through a desert track"></canvas>
+        <div class="scene-overlay" id="scene-overlay"><div class="overlay-icon">↗</div><span>READY WHEN YOU ARE</span><small>HOLD TO CHARGE YOUR THROW</small></div>
+        <div class="ride-hud"><div class="hud-pill"><span class="hud-dot"></span><span id="distance-label">0</span><small> / 850 M</small></div><div class="hud-pill combo-pill">✦ <span id="combo-label">0</span><small> COMBO</small></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div><span class="finish-flag">⚑</span></div>
+      </div>
+      <div class="scene-footer"><div class="run-status"><span class="status-dot" id="status-dot"></span><span id="status-text">THE TRAIL IS YOURS</span></div><div class="weather"><span>☀</span> 28° <i>•</i> WIND 4 KM/H</div></div>
+    </section>
+
+    <section class="launch-panel" id="ride-panel">
+      <div class="panel-topline"><span class="section-kicker">YOUR LAUNCH</span><span class="charge-hint" id="charge-hint">HOLD TO BUILD POWER <span>↘</span></span></div>
+      <button class="launch-button" id="launch-button" aria-label="Hold to charge and throw boulder">
+        <span class="button-rock">●</span><span class="button-label"><b id="launch-label">HOLD TO THROW</b><small>LET GO TO LAUNCH YOUR BOULDER</small></span><span class="button-arrow">↗</span>
+        <span class="charge-meter"><span id="charge-fill"></span></span>
+      </button>
+      <div class="launch-stats"><span>BOULDER POWER <b id="power-stat">LV. 1</b></span><span class="power-track"><i id="power-bar"></i></span><span class="launch-tip">↑ OR SPACE</span></div>
+    </section>
+
+    <section class="bottom-grid" id="ride-upgrades">
+      <article class="upgrade-card"><div class="upgrade-icon strength-icon">↗</div><div class="upgrade-copy"><span>RIDER STRENGTH</span><small>More launch power</small><b id="strength-level">LEVEL 1</b></div><button class="buy-button" id="strength-buy"><span>UPGRADE</span><b>● <i id="strength-cost">80</i></b></button></article>
+      <article class="upgrade-card"><div class="upgrade-icon bike-icon">♧</div><div class="upgrade-copy"><span>BIKE GRIP</span><small>Stay on the trail</small><b id="bike-level">LEVEL 1</b></div><button class="buy-button" id="bike-buy"><span>UPGRADE</span><b>● <i id="bike-cost">100</i></b></button></article>
+    </section>
+
+    <section class="builder-panel hidden" id="builder-panel">
+      <div class="builder-heading"><div><span class="section-kicker">YOUR OWN TURF</span><h2>Build the good stuff.</h2><p>Every upgrade adds more coins to every ride.</p></div><div class="build-multiplier"><b id="multiplier">1.0×</b><small>COIN BONUS</small></div></div>
+      <div class="build-list">
+        <article class="build-card"><div class="build-art ramp-art"><span>⌁</span></div><div class="build-info"><span>THE BIG SEND</span><small>Sky-high launch ramp</small><b>COIN BONUS <i>+15%</i></b></div><button class="build-button" data-upgrade="ramp"><b>BUILD</b><small>● <span>150</span></small></button></article>
+        <article class="build-card"><div class="build-art coin-art"><span>✦</span></div><div class="build-info"><span>COIN COUNTRY</span><small>More loot on the trail</small><b>COIN BONUS <i>+20%</i></b></div><button class="build-button" data-upgrade="coins"><b>BUILD</b><small>● <span>220</span></small></button></article>
+        <article class="build-card"><div class="build-art bridge-art"><span>⌁</span></div><div class="build-info"><span>THE HIGH LINE</span><small>Longer route, bigger haul</small><b>COIN BONUS <i>+25%</i></b></div><button class="build-button" data-upgrade="bridge"><b>BUILD</b><small>● <span>300</span></small></button></article>
+      </div>
+      <div class="builder-note">✦ &nbsp; BUILT BY YOU. RIDDEN BY EVERYONE.</div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Game sections"><button class="nav-item active" data-tab="ride"><span>◉</span><b>THE RIDE</b></button><button class="nav-item" data-tab="build"><span>⌂</span><b>BUILD TRACK</b><i class="new-badge">NEW</i></button><div class="nav-divider"></div><button class="nav-item collection-nav" id="garage-button"><span>▧</span><b>GARAGE</b></button></nav>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="finish-modal hidden" id="finish-modal"><div class="finish-card"><div class="finish-sun">✦</div><span class="section-kicker">RUN COMPLETE</span><h2 id="finish-title">NICE RUN.</h2><p id="finish-message">The desert's yours for the taking.</p><div class="finish-stats"><div><b id="finish-distance">0</b><small>METERS</small></div><div><b id="finish-coins">0</b><small>COINS EARNED</small></div></div><button id="again-button">RIDE AGAIN <span>↗</span></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
